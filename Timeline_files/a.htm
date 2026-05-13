@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<html data-l10n-sync="true" lang="en-US" dir="ltr"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src chrome:; object-src 'none'">
+    <meta name="color-scheme" content="light dark">
+    <title data-l10n-id="certerror-sts-page-title">Did Not Connect: Potential Security Issue</title>
+    <link rel="stylesheet" href="chrome://global/skin/aboutNetError.css" type="text/css" media="all">
+    <link rel="icon" id="favicon" href="chrome://global/skin/icons/warning.svg">
+    <link rel="localization" href="branding/brand.ftl">
+    <link rel="localization" href="toolkit/neterror/certError.ftl">
+    <link rel="localization" href="toolkit/neterror/netError.ftl">
+    <link rel="localization" href="toolkit/neterror/nsserrors.ftl">
+  </head>
+  <body class="badStsCert certerror" code="SEC_ERROR_CA_CERT_INVALID">
+    <div class="container">
+      <div id="text-container">
+        <!-- Error Title -->
+        <div class="title">
+          <h1 class="title-text" data-l10n-id="nssBadCert-sts-title">Did Not Connect: Potential Security Issue</h1>
+        </div>
+
+        <!-- Short Description -->
+        <p id="errorShortDesc" data-l10n-args="{&quot;hostname&quot;:&quot;www.youtube.com&quot;}" data-l10n-id="certerror-sts-intro">Firefox detected a potential security threat and did not continue to <b>www.youtube.com</b> because this website requires a secure connection.</p>
+        <p id="errorShortDesc2"></p>
+
+        <div id="errorWhatToDo" hidden="">
+          <p id="errorWhatToDoTitle" data-l10n-id="certerror-what-can-you-do-about-it-title">What can you do about it?</p>
+          <p id="badStsCertExplanation" data-l10n-args="{&quot;hostname&quot;:&quot;www.youtube.com&quot;}" data-l10n-id="certerror-what-should-i-do-bad-sts-cert-explanation"><b>www.youtube.com</b>
+ has a security policy called HTTP Strict Transport Security (HSTS), 
+which means that Firefox can only connect to it securely. You can’t add 
+an exception to visit this site.</p>
+          <p id="errorWhatToDoText"></p>
+        </div>
+
+        <!-- Long Description -->
+        <div id="errorLongDesc"></div>
+
+        <div id="trrOnlyContainer" hidden="">
+          <p id="trrOnlyMessage"></p>
+          <div class="trr-message-container">
+            <span id="trrOnlyDescription"></span>
+            <p id="trrLearnMoreContainer" hidden="">
+              <a id="trrOnlylearnMoreLink" target="_blank" rel="noopener noreferrer" data-l10n-id="neterror-learn-more-link">Learn more…</a>
+            </p>
+          </div>
+          <p data-l10n-id="neterror-dns-not-found-trr-third-party-warning2">You can continue with your default DNS resolver. However, a third-party might be able to see what websites you visit.</p>
+        </div>
+
+        <p id="tlsVersionNotice" hidden=""></p>
+
+        <p id="learnMoreContainer">
+          <a id="learnMoreLink" target="_blank" rel="noopener noreferrer" data-telemetry-id="learn_more_link" data-l10n-id="neterror-learn-more-link" href="https://support.mozilla.org/1/firefox/150.0.1/WINNT/en-US/connection-not-secure">Learn more…</a>
+        </p>
+
+        <!-- UI for option to report certificate errors to Mozilla. Removed on
+             init for other error types .-->
+        <div id="prefChangeContainer" class="button-container" hidden="">
+          <p data-l10n-id="neterror-pref-reset">It looks like your network security settings might be causing this. Do you want the default settings to be restored?</p>
+          <button id="prefResetButton" class="primary" data-l10n-id="neterror-pref-reset-button">Restore default settings</button>
+        </div>
+
+        <div id="certErrorAndCaptivePortalButtonContainer" class="button-container">
+          <button id="returnButton" class="primary" data-telemetry-id="return_button_top" data-l10n-id="neterror-return-to-previous-page-button">Go Back</button>
+          <button id="openPortalLoginPageButton" class="primary" data-l10n-id="neterror-open-portal-login-page-button" hidden="">Open Network Login Page</button>
+          <button id="certErrorTryAgainButton" class="primary try-again" data-l10n-id="neterror-try-again-button-2" hidden="">Try Again</button>
+          <button id="advancedButton" data-telemetry-id="advanced_button" data-l10n-id="neterror-advanced-button">Advanced…</button>
+        </div>
+      </div>
+
+      <div id="netErrorButtonContainer" class="button-container" hidden="">
+        <button id="neterrorTryAgainButton" class="primary try-again" data-l10n-id="neterror-try-again-button-2" data-telemetry-id="try_again_button">Try Again</button>
+        <button id="trrExceptionButton" data-l10n-id="neterror-add-exception-button" data-telemetry-id="add_exception_button" hidden="">Always continue for this site</button>
+        <button id="trrSettingsButton" data-l10n-id="neterror-settings-button" data-telemetry-id="settings_button" hidden="">Change DNS settings</button>
+      </div>
+
+      <div class="advanced-panel-container">
+        <div id="badCertAdvancedPanel" class="advanced-panel" hidden="">
+          <p id="badCertTechnicalInfo"><label data-l10n-args="{&quot;hostname&quot;:&quot;www.youtube.com&quot;}" data-l10n-id="cert-error-intro">www.youtube.com uses an invalid security certificate.</label>
+ 
+<label data-l10n-id="cert-error-trust-cert-invalid">The certificate is not trusted because it was issued by an invalid CA certificate.</label>
+ 
+<label data-l10n-args="{&quot;error&quot;:&quot;SEC_ERROR_CA_CERT_INVALID&quot;}" data-l10n-id="cert-error-code-prefix-link">Error code: <a id="errorCode" data-l10n-name="error-code-link" data-telemetry-id="error_code_link" href="#certificateErrorDebugInformation">SEC_ERROR_CA_CERT_INVALID</a></label>
+ 
+</p>
+          <a id="viewCertificate" href="javascript:void(0)" data-l10n-id="neterror-view-certificate-link">View Certificate</a>
+          <div id="advancedPanelButtonContainer" class="button-container">
+            <button id="advancedPanelReturnButton" class="primary" data-telemetry-id="return_button_adv" data-l10n-id="neterror-return-to-previous-page-button">Go Back</button>
+            <button id="advancedPanelTryAgainButton" class="primary try-again" data-l10n-id="neterror-try-again-button-2" hidden="">Try Again</button>
+            <button id="exceptionDialogButton" data-telemetry-id="exception_button" data-l10n-id="neterror-override-exception-button" hidden="">Accept the Risk and Continue</button>
+          </div>
+        </div>
+
+        <div id="certificateErrorDebugInformation" class="advanced-panel" hidden="">
+          <button id="copyToClipboardTop" data-telemetry-id="clipboard_button_top" data-l10n-id="neterror-copy-to-clipboard-button">Copy text to clipboard</button>
+          <div id="certificateErrorText">https://www.youtube.com/embed/uYPbbksJxIg
+
+Issuer certificate is invalid.
+
+HTTP Strict Transport Security: true
+HTTP Public Key Pinning: true
+
+Certificate chain:
+
+-----BEGIN CERTIFICATE-----
+MIIJmzCCCIOgAwIBAgIUIcGlOTyYrJ9KBX9Fv90i1xlErgQwDQYJKoZIhvcNAQEL
+BQAwZjELMAkGA1UEBhMCU0cxEjAQBgNVBAgMCVNpbmdhcG9yZTESMBAGA1UEBwwJ
+U2luZ2Fwb3JlMRAwDgYDVQQKDAdMYXJhZ29uMQswCQYDVQQLDAJJVDEQMA4GA1UE
+AwwHbGFyYWdvbjAeFw0yNTEwMTQwMDU1NThaFw00NzA2MTEwMDU1NThaMGYxCzAJ
+BgNVBAYTAlNHMRIwEAYDVQQIDAlTaW5nYXBvcmUxEjAQBgNVBAcMCVNpbmdhcG9y
+ZTEQMA4GA1UECgwHTGFyYWdvbjELMAkGA1UECwwCSVQxEDAOBgNVBAMMB2xhcmFn
+b24wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCxW6h+CVSDOTAwt4PD
+1OlHS7L2l5c6ykUWuzJYaaBF7V3TwKBoDC5TlVbGFyyhVDhHM/sT54O3nkto/uA6
+9/ceJLwh7Tm92uQedM+MUqUpl93QZgUkojypFOQMUx4Uf3FvUVDUp0GUNTHmcTyl
+nDQ3CYyex/GfRlBQmqpwD8Bwv4w3sItnAPjRTXGWe+coH8dVGroz8CpTEj25Htxv
+Tkp8U5wi2nz7NKWNoLbxmJDnoKRQ1Zf2iObfPkuUrpq11fR/ysSjJZSyyA9HIkdE
+HnN031bFU2hKqjVkF/TLuJangfY4qG5k9po1NSpyITtkGY8/X2i84ljSzWxpxaPo
+F1t9AgMBAAGjggY/MIIGOzATBgNVHSUEDDAKBggrBgEFBQcDATCCBiIGA1UdEQSC
+BhkwggYVgglsb2NhbGhvc3SCCUFtaXMudGVzdIILKi5BbWlzLnRlc3SCCGFwaS50
+ZXN0ggoqLmFwaS50ZXN0gghhcGsudGVzdIIKKi5hcGsudGVzdIINQXBwU3RvcmUu
+dGVzdIIPKi5BcHBTdG9yZS50ZXN0ggxjZXJlYnJvLnRlc3SCDiouY2VyZWJyby50
+ZXN0ggljaGF0LnRlc3SCCyouY2hhdC50ZXN0gg5jb3VudGRvd24udGVzdIIQKi5j
+b3VudGRvd24udGVzdIIOZWNvbW1lcmNlLnRlc3SCECouZWNvbW1lcmNlLnRlc3SC
+C2ZtYXBwcy50ZXN0gg0qLmZtYXBwcy50ZXN0gg5mbWFwcHMzMDAudGVzdIIQKi5m
+bWFwcHMzMDAudGVzdIINZnJlZXpvbmUudGVzdIIPKi5mcmVlem9uZS50ZXN0ggpm
+dWN1YS50ZXN0ggwqLmZ1Y3VhLnRlc3SCCmluZGV4LnRlc3SCDCouaW5kZXgudGVz
+dIIKSW9uaWMudGVzdIIMKi5Jb25pYy50ZXN0gg9qcGxpaHMtb2xkLnRlc3SCESou
+anBsaWhzLW9sZC50ZXN0ggtqcGxpbXMudGVzdIINKi5qcGxpbXMudGVzdIIPa29k
+aWduaXRlci50ZXN0ghEqLmtvZGlnbml0ZXIudGVzdIIJbG9yci50ZXN0ggsqLmxv
+cnIudGVzdIIMbG9ycjMwMC50ZXN0gg4qLmxvcnIzMDAudGVzdIINbWF0ZXJpYWwu
+dGVzdIIPKi5tYXRlcmlhbC50ZXN0ggptb3Bpbi50ZXN0ggwqLm1vcGluLnRlc3SC
+Cm11Y3VhLnRlc3SCDCoubXVjdWEudGVzdIINbXVjdWEzMDAudGVzdIIPKi5tdWN1
+YTMwMC50ZXN0ggtvbmRvY2sudGVzdIINKi5vbmRvY2sudGVzdIIOb25kb2NrMzAw
+LnRlc3SCECoub25kb2NrMzAwLnRlc3SCCW9waW4udGVzdIILKi5vcGluLnRlc3SC
+DG9waW5fdjEudGVzdIIOKi5vcGluX3YxLnRlc3SCDXBhc3N3b3JkLnRlc3SCDyou
+cGFzc3dvcmQudGVzdIIQcGFzc3dvcmQzMDAudGVzdIISKi5wYXNzd29yZDMwMC50
+ZXN0gg9wbGF5Z3JvdW5kLnRlc3SCESoucGxheWdyb3VuZC50ZXN0ggtwb3J0YWwu
+dGVzdIINKi5wb3J0YWwudGVzdIIScG9ydGFsSWduaXRlci50ZXN0ghQqLnBvcnRh
+bElnbml0ZXIudGVzdIIPcG9ydGFsX2pwbC50ZXN0ghEqLnBvcnRhbF9qcGwudGVz
+dIILcnVicmljLnRlc3SCDSoucnVicmljLnRlc3SCEHN0YWtlaG9sZGVyLnRlc3SC
+Eiouc3Rha2Vob2xkZXIudGVzdIITc3Rha2Vob2xkZXIzMDAudGVzdIIVKi5zdGFr
+ZWhvbGRlcjMwMC50ZXN0ggt0YnBzbnMudGVzdIINKi50YnBzbnMudGVzdIIRdGJw
+c25zLWJhZGdlLnRlc3SCEyoudGJwc25zLWJhZGdlLnRlc3SCDnRicHNuczIwMC50
+ZXN0ghAqLnRicHNuczIwMC50ZXN0gg50YnBzbnMzMDAudGVzdIIQKi50YnBzbnMz
+MDAudGVzdIIIdG1zLnRlc3SCCioudG1zLnRlc3SCDHRvdXJpc20udGVzdIIOKi50
+b3VyaXNtLnRlc3SCCXVjdWEudGVzdIILKi51Y3VhLnRlc3SCDHVjdWEzMDAudGVz
+dIIOKi51Y3VhMzAwLnRlc3SCDHVjdWE2NjYudGVzdIIOKi51Y3VhNjY2LnRlc3SC
+DHZlc3NBcHAudGVzdIIOKi52ZXNzQXBwLnRlc3SCD1Zlc3NBcHBFeHQudGVzdIIR
+Ki5WZXNzQXBwRXh0LnRlc3SCD1Zlc3NBcHBJbnQudGVzdIIRKi5WZXNzQXBwSW50
+LnRlc3SCDndhcmVob3VzZS50ZXN0ghAqLndhcmVob3VzZS50ZXN0gg93ZWJzZXJ2
+aWNlLnRlc3SCESoud2Vic2VydmljZS50ZXN0MA0GCSqGSIb3DQEBCwUAA4IBAQBm
+c57eTqSEnGTzlhr5bLg/a4t0lwrwfnEfVdpG23ydKC/xTCjUu5IKTa+ITEsQPYlf
+90PjJiY8/UkxthJH3L6LDJzvImDHJXUYNJFk0VpcBTnIobfaCDsbpWgYrgSsjp46
+vvhVP0fqQpP41uPHTfHoADMbrEPSuAURyjOeVM92BTkoIRCMwPzNJFXZfMRDbZfn
+u+x8IfVEG/ZoiGzY1XKmtBX8ib2vWn1HGigUBp6g5jtXS0o5X6eoJpidmv1Yh0aI
+HVrVQ8g2NA07Dvpyxr0+rPEfqi5w+MdpJszKDxe+9IQHIlAzRCtN4kN+s61ljRlZ
+wfbAqmHKzDj/UHsmJMGe
+-----END CERTIFICATE-----
+</div>
+          <button id="copyToClipboardBottom" data-telemetry-id="clipboard_button_bot" data-l10n-id="neterror-copy-to-clipboard-button">Copy text to clipboard</button>
+        </div>
+      </div>
+    </div>
+    <script src="chrome://global/content/neterror/aboutNetErrorCodes.js"></script>
+    <script type="module" src="chrome://global/content/aboutNetError.mjs"></script>
+  
+
+</body></html>
